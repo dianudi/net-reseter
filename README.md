@@ -1,19 +1,18 @@
 # Net Reseter
 
-A simple network interface watchdog script that monitors connectivity and automatically resets the network interface when ping failures exceed a threshold.
+A simple network watchdog script that monitors connectivity and automatically reboots the machine when ping failures exceed a threshold.
 
 ## How it works
 
-1. Pings `8.8.8.8` every second
-2. If ping fails 10 times consecutively, it brings the interface down and back up
-3. After restart, waits 5 minutes for the connection to stabilize
-4. Repeats indefinitely
+1. Pings `10.8.8.8` every 2 seconds
+2. If ping fails 10 times consecutively, it reboots the system
+3. Repeats indefinitely
 
 ## Requirements
 
-- Linux with `ip` and `ping` commands
+- Linux with `ping` command
 - Python 3
-- Root privileges (for `ip link` commands)
+- Root privileges (for `reboot` command)
 
 ## Usage
 
@@ -39,7 +38,5 @@ Edit `main.py` to change these values:
 
 | Variable      | Default   | Description                       |
 | ------------- | --------- | --------------------------------- |
-| `INTERFACE`   | `wlan1`   | Network interface to reset        |
-| `PING_TARGET` | `8.8.8.8` | Address to ping                   |
-| `MAX_TIMEOUT` | `10`      | Consecutive failures before reset |
-| `COOLDOWN`    | `300`     | Wait time after reset (seconds)   |
+| `PING_TARGET` | `10.8.8.8`| Address to ping                   |
+| `MAX_TIMEOUT` | `10`      | Consecutive failures before reboot|

@@ -1,11 +1,5 @@
 import subprocess
 import time
-import argparse
-
-args = argparse.ArgumentParser()
-args.add_argument('interface', nargs='?', default='wlan1', help='interface name')
-args = args.parse_args()
-INTERFACE = args.interface
 
 def run_command(cmd: str):
     try:
@@ -14,17 +8,11 @@ def run_command(cmd: str):
         print(f"Error running command '{cmd}': {e}")
         return None
 
-def down():
-    print(f"Bringing down {INTERFACE}...")
-    result = run_command(f"ip link set {INTERFACE} down")
-    if result is None or result.returncode != 0:
-        print(f"Failed to bring down {INTERFACE}")
-
-def up():
-    print(f"Bringing up {INTERFACE}...")
-    result = run_command(f"ip link set {INTERFACE} up")
-    if result is None or result.returncode != 0:
-        print(f"Failed to bring up {INTERFACE}")
+def system_reboot():
+    try:
+        run_command("reboot")
+    except Exception as e:
+        print(f"Error rebooting: {e}")
 
 def check_ping(address: str):
     try:
@@ -37,9 +25,8 @@ def check_ping(address: str):
 
 def main():
     timeout_count = 0
-    PING_TARGET = "8.8.8.8"
+    PING_TARGET = "10.8.8.8"
     MAX_TIMEOUT = 10
-    COOLDOWN = 300 
 
     while True:
         try:
@@ -51,15 +38,10 @@ def main():
                 print("Ping ok")
 
             if timeout_count >= MAX_TIMEOUT:
-                print("Restarting interface...")
-                down()
-                time.sleep(3)
-                up()
-                timeout_count = 0
-                print(f"Waiting {COOLDOWN//60} minutes...")
-                time.sleep(COOLDOWN)
+                print("Rebooting...")
+                system_reboot()
 
-            time.sleep(1)
+            time.sleep(2)
         except KeyboardInterrupt:
             print("\nStopped by user.")
             break
