@@ -4,7 +4,7 @@ A simple network watchdog script that monitors connectivity and automatically re
 
 ## How it works
 
-1. Pings `10.8.8.8` every 2 seconds
+1. Pings `8.8.8.8` every 2 seconds
 2. If ping fails 10 times consecutively, it reboots the system
 3. Repeats indefinitely
 
@@ -36,7 +36,7 @@ Add:
 
 Edit `main.py` to change these values:
 
-| Variable      | Default   | Description                       |
-| ------------- | --------- | --------------------------------- |
-| `PING_TARGET` | `10.8.8.8`| Address to ping                   |
-| `MAX_TIMEOUT` | `10`      | Consecutive failures before reboot|
+| Variable      | Default   | Description                        |
+| ------------- | --------- | ---------------------------------- |
+| `PING_TARGET` | `8.8.8.8` | Address to ping                    |
+| `MAX_TIMEOUT` | `10`      | Consecutive failures before reboot |

@@ -25,7 +25,7 @@ def check_ping(address: str):
 
 def main():
     timeout_count = 0
-    PING_TARGET = "10.8.8.8"
+    PING_TARGET = "8.8.8.8"
     MAX_TIMEOUT = 10
 
     while True:
@@ -41,13 +41,13 @@ def main():
                 print("Rebooting...")
                 system_reboot()
 
-            time.sleep(2)
+            time.sleep(1)
         except KeyboardInterrupt:
             print("\nStopped by user.")
             break
         except Exception as e:
             print(f"Unexpected error: {e}")
-            time.sleep(5)
+            time.sleep(2)
 
 
 if __name__ == "__main__":
